@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://themoadagency.com/sitemap.xml
