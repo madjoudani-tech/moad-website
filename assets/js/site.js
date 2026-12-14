@@ -21,11 +21,17 @@
     if (open && closeBtn) closeBtn.focus();
     if (!open && openBtn) openBtn.focus();
   }
+  function closeQuiet() {
+    if (!menu || !menu.classList.contains("is-open")) return;
+    menu.classList.remove("is-open");
+    body.classList.remove("menu-open");
+    if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+  }
   if (openBtn) openBtn.addEventListener("click", function () { setMenu(true); });
   if (closeBtn) closeBtn.addEventListener("click", function () { setMenu(false); });
   if (menu) {
     menu.addEventListener("click", function (e) {
-      if (e.target.closest("a")) { menu.classList.remove("is-open"); body.classList.remove("menu-open"); }
+      if (e.target.closest("a")) closeQuiet();
     });
   }
   document.addEventListener("keydown", function (e) {
@@ -66,7 +72,7 @@
   document.querySelectorAll(".js-book").forEach(function (el) {
     el.addEventListener("click", function (e) {
       e.preventDefault();
-      if (menu && menu.classList.contains("is-open")) { menu.classList.remove("is-open"); body.classList.remove("menu-open"); }
+      closeQuiet();
       var url = CALENDLY_URL + "?background_color=ffffff&text_color=141414&primary_color=2e211b";
       loadCalendly().then(function () {
         if (window.Calendly) window.Calendly.initPopupWidget({ url: url });
