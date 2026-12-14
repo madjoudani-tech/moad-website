@@ -98,7 +98,7 @@ body.menu-open{overflow:hidden}
 .hero-text .top{display:flex;flex-direction:column;gap:32px}
 .hero-text .bottom{display:flex;flex-direction:column;gap:32px;align-items:flex-start}
 .hero-media{position:relative;background:var(--pearl);overflow:hidden}
-.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 75%}
 
 .page-hero{padding:120px 0 104px;border-bottom:1px solid var(--pearl)}
 .page-hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end}
