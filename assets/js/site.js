@@ -5,7 +5,7 @@
   "use strict";
 
   var CALENDLY_URL = "https://calendly.com/madjoudani/30min";
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/mogeh@themoadagency.com";
+  var FORM_ENDPOINT = "https://api.web3forms.com/submit";
   var FALLBACK_EMAIL = "info@themoadagency.com";
 
   /* 1. Mobile menu */
@@ -114,7 +114,7 @@
     var firstBad = null;
     fields.forEach(function (f) { if (!check(f) && !firstBad) firstBad = f; });
     if (firstBad) { firstBad.focus(); return; }
-    if (form.querySelector('[name="_honey"]').value) return;
+    if (form.querySelector('[name="website_url"]').value) return;
 
     var btn = form.querySelector('button[type="submit"]');
     var label = btn.textContent;
@@ -122,27 +122,33 @@
     btn.textContent = "Sending";
     var el = form.elements;
     var data = {
+      access_key: el.namedItem("access_key").value,
+      subject: "Website enquiry: " + el.namedItem("name").value + " (" + el.namedItem("interest").value + ")",
+      from_name: "MOAD website",
       name: el.namedItem("name").value,
       email: el.namedItem("email").value,
       interest: el.namedItem("interest").value,
-      message: el.namedItem("message").value,
-      _replyto: el.namedItem("email").value,
-      _subject: "Website enquiry: " + el.namedItem("name").value + " (" + el.namedItem("interest").value + ")",
-      _template: "table",
-      _captcha: "false",
-      _honey: ""
+      message: el.namedItem("message").value
     };
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
     fetch(FORM_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (res) {
-      if (!res.ok) throw new Error("send failed");
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        if (!res.ok || !body.success) throw new Error("send failed");
+      });
+    }).then(function () {
+      if (timer) clearTimeout(timer);
       form.querySelectorAll(".field, .form-actions").forEach(function (n) { n.hidden = true; });
       var ok = document.getElementById("form-ok");
       ok.classList.add("is-shown");
       ok.focus();
     }).catch(function () {
+      if (timer) clearTimeout(timer);
       btn.disabled = false;
       btn.textContent = label;
       var subject = encodeURIComponent("Enquiry from the MOAD website: " + data.interest);

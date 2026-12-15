@@ -343,12 +343,13 @@ def contact():
 </div>
 </div>
 
-<form class="form" id="enquiry-form" action="https://formsubmit.co/mogeh@themoadagency.com" method="POST" novalidate aria-labelledby="enquire">
+<form class="form" id="enquiry-form" action="https://api.web3forms.com/submit" method="POST" novalidate aria-labelledby="enquire">
 <p class="label" id="enquire">Or send an enquiry</p>
-<input type="hidden" name="_subject" value="New enquiry from themoadagency.com">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
-<div class="hp" aria-hidden="true"><label for="f-honey">Leave this empty</label><input id="f-honey" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="access_key" value="039922f9-a94c-4ae1-a0da-48749efee97e">
+<input type="hidden" name="subject" value="Website enquiry">
+<input type="hidden" name="from_name" value="MOAD website">
+<input type="hidden" name="redirect" value="https://themoadagency.com/thankyou.html">
+<div class="hp" aria-hidden="true"><label for="f-honey">Leave this empty</label><input id="f-honey" type="text" name="website_url" tabindex="-1" autocomplete="off"></div>
 <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" name="name" autocomplete="name" required><p class="err" id="e-name">Please add your name.</p></div>
 <div class="field"><label for="f-email">Email address</label><input id="f-email" type="email" name="email" autocomplete="email" inputmode="email" required><p class="err" id="e-email">Please add a valid email address.</p></div>
 <div class="field"><label for="f-interest">I am interested in</label>
@@ -358,7 +359,7 @@ def contact():
 <optgroup label="Brands">{opts_b}</optgroup>
 </select>{CHEVRON}</div></div>
 <div class="field"><label for="f-message">Tell us what you are looking for</label><textarea id="f-message" name="message" rows="4" required></textarea><p class="err" id="e-message">Please tell us a little about what you need.</p></div>
-<div class="form-actions" style="display:flex;flex-direction:column;gap:16px">
+<div class="form-actions">
 <button class="btn btn-primary" type="submit">Send enquiry</button>
 <p class="small soft">We use your details only to reply to your enquiry.</p>
 <a class="link" href="privacy.html" style="padding:0">Privacy policy {ARROW}</a>
@@ -405,7 +406,7 @@ PRIVACY = [
 </ul><p>We do not sell your data and we do not send marketing emails without your consent.</p>"""),
     ("Who we share it with", """<p>We use a small number of service providers who process data on our behalf:</p>
 <ul>
-<li>FormSubmit (formsubmit.co), which delivers the enquiry form to our inbox.</li>
+<li>Web3Forms (web3forms.com), which delivers the enquiry form to our inbox.</li>
 <li>Calendly, which runs our booking calendar.</li>
 <li>GitHub Pages, which hosts this website.</li>
 <li>Our email provider, which stores our correspondence.</li>

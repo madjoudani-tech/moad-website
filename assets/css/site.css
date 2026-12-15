@@ -173,6 +173,8 @@ body.menu-open{overflow:hidden}
 .field.invalid .err{display:flex}
 .field.invalid input,.field.invalid textarea{border-bottom-width:2px;padding-bottom:11px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+.form-actions{display:flex;flex-direction:column;gap:16px}
 .form-ok{border-top:1px solid var(--black);padding-top:24px;display:none;flex-direction:column;gap:12px}
 .form-ok.is-shown{display:flex}
 
